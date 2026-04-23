@@ -1,0 +1,49 @@
+default_profile: prod
+
+shared:
+  google:
+    service_account_json: "secrets/google_sa.json"
+    sheet_url: "https://docs.google.com/spreadsheets/d/1w7NGTivz0ZhpnagUbtdLgFlrB-AcFHwQHZx6P2Vj30M/edit?" ## aca va la url de la hoja de google sheets
+
+
+### Este es el mail que debe ser editor en la hoja de Google = gsheet-runner@export-snow-to-drive.iam.gserviceaccount.com
+
+  queries:
+    - file: "sql/frec_arbol.sql"   ## aca el nombre del archivo sql y la carpeta donde esta
+      worksheet: "FREC_UNNG_ARBOL"    ## aca el nombre de la hoja en google sheets
+      range: "A2"             ## aca el desde que celda queres que pegue el resultado del query (se puede retir cuanto se quiera dentro del mismo archivo)
+
+    - file: "sql/historico_tata.sql"  
+      worksheet: "HISTORICO_TATA"    
+      range: "A2"
+
+    - file: "sql/q_tata.sql"  
+      worksheet: "Q_TATA"    
+      range: "A2"
+
+    - file: "sql/historico_bas.sql"  
+      worksheet: "HISTORICO_BAS"    
+      range: "A2"
+
+    - file: "sql/q_bas.sql"  
+      worksheet: "Q_BAS"    
+      range: "A2"
+
+    - file: "sql/historico_sr.sql"  
+      worksheet: "HISTORICO_SR"    
+      range: "A2"
+
+    - file: "sql/q_sr.sql"  
+      worksheet: "Q_SR"    
+      range: "A2"
+  
+profiles:
+  test:
+    env: test
+    snowflake:
+      service_account_json: "secrets/snowflake_sa.json"
+
+  prod:
+    env: prod
+    snowflake:
+      service_account_json: "secrets/snowflake_sa.json"
